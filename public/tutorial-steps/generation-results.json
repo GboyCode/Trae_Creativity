@@ -1,0 +1,92 @@
+[
+  {
+    "tutorialId": "yunnan-zharan-rumen",
+    "fileName": "step-01.png",
+    "image": "/tutorial-steps/yunnan-zharan-rumen/step-01.png",
+    "skipped": true
+  },
+  {
+    "tutorialId": "yunnan-zharan-rumen",
+    "fileName": "step-02.png",
+    "image": "/tutorial-steps/yunnan-zharan-rumen/step-02.png",
+    "skipped": true
+  },
+  {
+    "tutorialId": "yunnan-zharan-rumen",
+    "fileName": "step-03.png",
+    "image": "/tutorial-steps/yunnan-zharan-rumen/step-03.png",
+    "skipped": true
+  },
+  {
+    "tutorialId": "yunnan-zharan-rumen",
+    "fileName": "step-04.png",
+    "image": "/tutorial-steps/yunnan-zharan-rumen/step-04.png",
+    "skipped": true
+  },
+  {
+    "tutorialId": "yunnan-zharan-rumen",
+    "fileName": "step-05.png",
+    "image": "/tutorial-steps/yunnan-zharan-rumen/step-05.png",
+    "skipped": true
+  },
+  {
+    "tutorialId": "sichuan-zhubian-rumen",
+    "fileName": "step-01.png",
+    "image": "/tutorial-steps/sichuan-zhubian-rumen/step-01.png",
+    "skipped": true
+  },
+  {
+    "tutorialId": "sichuan-zhubian-rumen",
+    "fileName": "step-02.png",
+    "image": "/tutorial-steps/sichuan-zhubian-rumen/step-02.png",
+    "skipped": true
+  },
+  {
+    "tutorialId": "sichuan-zhubian-rumen",
+    "fileName": "step-03.png",
+    "image": "/tutorial-steps/sichuan-zhubian-rumen/step-03.png",
+    "skipped": true
+  },
+  {
+    "tutorialId": "sichuan-zhubian-rumen",
+    "fileName": "step-04.png",
+    "image": "/tutorial-steps/sichuan-zhubian-rumen/step-04.png",
+    "skipped": true
+  },
+  {
+    "tutorialId": "sichuan-zhubian-rumen",
+    "fileName": "step-05.png",
+    "image": "/tutorial-steps/sichuan-zhubian-rumen/step-05.png",
+    "skipped": true
+  },
+  {
+    "tutorialId": "jiangsu-suxiu-rumen",
+    "fileName": "step-01.png",
+    "image": "/tutorial-steps/jiangsu-suxiu-rumen/step-01.png",
+    "skipped": true
+  },
+  {
+    "tutorialId": "jiangsu-suxiu-rumen",
+    "fileName": "step-02.png",
+    "image": "/tutorial-steps/jiangsu-suxiu-rumen/step-02.png",
+    "skipped": true
+  },
+  {
+    "tutorialId": "jiangsu-suxiu-rumen",
+    "fileName": "step-03.png",
+    "image": "/tutorial-steps/jiangsu-suxiu-rumen/step-03.png",
+    "skipped": true
+  },
+  {
+    "tutorialId": "jiangsu-suxiu-rumen",
+    "fileName": "step-04.png",
+    "image": "/tutorial-steps/jiangsu-suxiu-rumen/step-04.png",
+    "skipped": true
+  },
+  {
+    "tutorialId": "jiangsu-suxiu-rumen",
+    "fileName": "step-05.png",
+    "image": "/tutorial-steps/jiangsu-suxiu-rumen/step-05.png",
+    "skipped": true
+  }
+]

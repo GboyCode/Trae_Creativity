@@ -40,6 +40,7 @@ export type TutorialStep = {
   detail: string
   aiVisualPrompt: string
   tip: string
+  image: string
 }
 
 export type Tutorial = {
@@ -65,11 +66,6 @@ export type Topic = {
   craftIds: string[]
 }
 
-const imageBase = 'https://coresg-normal.trae.ai/api/ide/v1/text_to_image'
-
-const createImageUrl = (prompt: string, imageSize: ImageSize) =>
-  `${imageBase}?prompt=${encodeURIComponent(prompt)}&image_size=${imageSize}`
-
 export const regions: Region[] = [
   {
     id: 'shandong',
@@ -78,7 +74,7 @@ export const regions: Region[] = [
     style: '质朴、热烈、节俗感强',
     story: '从乡村年节到民间庙会，山东手工艺常常和家庭、土地与团圆记忆绑定在一起。',
     tags: ['年节气息', '纸艺', '生活材料'],
-    heroImage: createImageUrl('Shandong traditional folk handicrafts collage, paper cutting, dough figurine, straw weaving, warm ivory paper background, museum editorial style', 'landscape_16_9'),
+    heroImage: '/regions/shandong-cover.png',
     craftIds: ['shandong-jianzhi', 'shandong-miansu', 'shandong-caobian'],
   },
   {
@@ -88,7 +84,7 @@ export const regions: Region[] = [
     style: '中原底蕴、朴拙有力、故事性强',
     story: '在河南，很多工艺不仅是物件制作，更是民间神话、祈福观念和地方戏曲的视觉延伸。',
     tags: ['中原文化', '民俗图像', '木版技艺'],
-    heroImage: createImageUrl('Henan folk craft exhibition, clay sculpture, new year woodblock print, textile craft, deep red and indigo tones, curated museum wall', 'landscape_16_9'),
+    heroImage: '/regions/henan-cover.png',
     craftIds: ['henan-nisu', 'henan-mubannianhua', 'henan-buyi'],
   },
   {
@@ -98,7 +94,7 @@ export const regions: Region[] = [
     style: '精雅、细密、文人气质',
     story: '江南地区工艺与园林、戏曲和士人审美关系紧密，既适合观赏，也适合细读工序。',
     tags: ['江南美学', '细作工艺', '文雅'],
-    heroImage: createImageUrl('Jiangsu traditional craftsmanship, Su embroidery, lantern making, wood carving, elegant jade and vermilion palette, refined exhibition poster', 'landscape_16_9'),
+    heroImage: '/regions/jiangsu-cover.png',
     craftIds: ['jiangsu-suxiu', 'jiangsu-dengcai', 'jiangsu-mudiao'],
     recommendedTutorialId: 'jiangsu-suxiu-rumen',
   },
@@ -109,7 +105,7 @@ export const regions: Region[] = [
     style: '清朗、灵巧、器物感强',
     story: '浙江很多工艺来自日常生活所需，但在时间沉淀中发展出极高的形式美和地方辨识度。',
     tags: ['竹木工艺', '布艺', '山水生活'],
-    heroImage: createImageUrl('Zhejiang artisan crafts, bamboo weaving, blue calico, wood carving, calm teal and beige palette, handcrafted texture, premium travel magazine style', 'landscape_16_9'),
+    heroImage: '/regions/zhejiang-cover.png',
     craftIds: ['zhejiang-zhubian', 'zhejiang-lanyinhuabu', 'zhejiang-mudiao'],
   },
   {
@@ -119,7 +115,7 @@ export const regions: Region[] = [
     style: '鲜活、热烈、观赏性强',
     story: '四川工艺常常把“看得见的热闹”与“做得出的细功”结合起来，既好看又有可讲述性。',
     tags: ['烟火气', '色彩浓烈', '表演性'],
-    heroImage: createImageUrl('Sichuan heritage craft showcase, Shu embroidery, bamboo weaving, sugar painting, vivid amber and crimson colors, lively cultural exhibition', 'landscape_16_9'),
+    heroImage: '/regions/sichuan-cover.png',
     craftIds: ['sichuan-shuxiu', 'sichuan-zhubian', 'sichuan-tanghua'],
     recommendedTutorialId: 'sichuan-zhubian-rumen',
   },
@@ -130,7 +126,7 @@ export const regions: Region[] = [
     style: '自然、民族感强、色彩鲜明',
     story: '云南工艺常与植物染料、山地纹样和节庆装饰相连，天然就具备叙事感和视觉吸引力。',
     tags: ['植物染', '民族纹样', '银饰文化'],
-    heroImage: createImageUrl('Yunnan traditional craft gallery, tie dye fabric, ethnic embroidery, silver ornaments, indigo white cloth, rich texture, contemporary museum display', 'landscape_16_9'),
+    heroImage: '/regions/yunnan-cover.png',
     craftIds: ['yunnan-zharan', 'yunnan-cixiu', 'yunnan-yinshi'],
     recommendedTutorialId: 'yunnan-zharan-rumen',
   },
@@ -150,7 +146,7 @@ export const crafts: Craft[] = [
     materials: ['红纸', '描图纸'],
     tools: ['剪刀', '刻刀', '垫板'],
     productHighlights: ['对称花纹', '节庆感强', '成品上手快'],
-    heroImage: createImageUrl('Chinese red paper cutting artwork on window, floral symmetry, folk craft photography, warm sunlight, handcrafted detail', 'portrait_4_3'),
+    heroImage: '/crafts/shandong-jianzhi.png',
   },
   {
     id: 'shandong-miansu',
@@ -165,7 +161,7 @@ export const crafts: Craft[] = [
     materials: ['面团', '食用色粉'],
     tools: ['塑形刀', '细针', '小刷子'],
     productHighlights: ['色彩热闹', '立体造型', '适合节庆展示'],
-    heroImage: createImageUrl('Traditional Chinese dough figurine, colorful folk art sculpture, rustic tabletop, close-up craftsmanship, museum catalog style', 'portrait_4_3'),
+    heroImage: '/crafts/shandong-miansu.png',
   },
   {
     id: 'shandong-caobian',
@@ -180,7 +176,7 @@ export const crafts: Craft[] = [
     materials: ['蒲草', '麦秆'],
     tools: ['喷壶', '细绳', '压条夹'],
     productHighlights: ['天然纹理', '生活器物感', '可做收纳'],
-    heroImage: createImageUrl('Handwoven straw basket and mat, natural fiber craft, earthy tones, clean studio photography, tactile texture', 'portrait_4_3'),
+    heroImage: '/crafts/shandong-caobian.png',
   },
   {
     id: 'henan-nisu',
@@ -195,7 +191,7 @@ export const crafts: Craft[] = [
     materials: ['细泥', '颜料'],
     tools: ['刮刀', '木片', '海绵'],
     productHighlights: ['人物表情强', '色块鲜明', '故事感强'],
-    heroImage: createImageUrl('Henan folk clay sculpture, handmade figurine with expressive face, traditional colors, artisan desk, documentary photo', 'portrait_4_3'),
+    heroImage: '/crafts/henan-nisu.png',
   },
   {
     id: 'henan-mubannianhua',
@@ -210,7 +206,7 @@ export const crafts: Craft[] = [
     materials: ['宣纸', '版材', '矿物颜料'],
     tools: ['刻刀', '滚筒', '刷子'],
     productHighlights: ['图像层次丰富', '年俗文化强', '版印过程好展示'],
-    heroImage: createImageUrl('Chinese woodblock new year print process, carved block and colorful print, folk art workshop, high detail', 'portrait_4_3'),
+    heroImage: '/crafts/henan-mubannianhua.png',
   },
   {
     id: 'henan-buyi',
@@ -225,7 +221,7 @@ export const crafts: Craft[] = [
     materials: ['棉布', '棉线', '填充棉'],
     tools: ['针', '剪刀', '尺子'],
     productHighlights: ['软性材质', '小件易完成', '节庆故事感'],
-    heroImage: createImageUrl('Traditional Chinese cloth craft sachet, embroidered fabric ornament, colorful textile details, warm handmade atmosphere', 'portrait_4_3'),
+    heroImage: '/crafts/henan-buyi.png',
   },
   {
     id: 'jiangsu-suxiu',
@@ -240,7 +236,7 @@ export const crafts: Craft[] = [
     materials: ['丝绸绣布', '绣线'],
     tools: ['绣绷', '绣针', '描样纸'],
     productHighlights: ['针法精细', '色阶柔和', '成品观赏度高'],
-    heroImage: createImageUrl('Su embroidery on silk, delicate flowers and birds, premium textile craft, soft natural light, elegant close-up', 'portrait_4_3'),
+    heroImage: '/crafts/jiangsu-suxiu.png',
     tutorialId: 'jiangsu-suxiu-rumen',
   },
   {
@@ -256,7 +252,7 @@ export const crafts: Craft[] = [
     materials: ['彩纸', '竹篾', '胶水'],
     tools: ['剪刀', '细绳', '小夹子'],
     productHighlights: ['立体结构', '节庆氛围', '空间装饰性强'],
-    heroImage: createImageUrl('Traditional Chinese lantern craft, bamboo frame and colored paper, warm glowing light, handcrafted festive scene', 'portrait_4_3'),
+    heroImage: '/crafts/jiangsu-dengcai.png',
   },
   {
     id: 'jiangsu-mudiao',
@@ -271,7 +267,7 @@ export const crafts: Craft[] = [
     materials: ['椴木', '蜡油'],
     tools: ['木雕刀', '砂纸', '夹具'],
     productHighlights: ['木纹自然', '层次清楚', '文雅陈设感'],
-    heroImage: createImageUrl('Jiangsu wood carving panel, floral carving in natural wood, artisan workbench, elegant museum quality photo', 'portrait_4_3'),
+    heroImage: '/crafts/jiangsu-mudiao.png',
   },
   {
     id: 'zhejiang-zhubian',
@@ -286,7 +282,7 @@ export const crafts: Craft[] = [
     materials: ['竹篾', '棉绳'],
     tools: ['修竹刀', '喷壶', '夹子'],
     productHighlights: ['结构清楚', '材料天然', '器物感强'],
-    heroImage: createImageUrl('Zhejiang bamboo weaving basket, clean geometric weave, natural light, minimal artisan product photography', 'portrait_4_3'),
+    heroImage: '/crafts/zhejiang-zhubian.png',
   },
   {
     id: 'zhejiang-lanyinhuabu',
@@ -301,7 +297,7 @@ export const crafts: Craft[] = [
     materials: ['棉布', '防染浆', '染液'],
     tools: ['印版', '刷子', '晾布夹'],
     productHighlights: ['蓝白对比鲜明', '纹样漂亮', '平面视觉强'],
-    heroImage: createImageUrl('Blue calico fabric with traditional Chinese patterns, indigo and white textile, hanging cloth in workshop, elegant editorial photo', 'portrait_4_3'),
+    heroImage: '/crafts/zhejiang-lanyinhuabu.png',
   },
   {
     id: 'zhejiang-mudiao',
@@ -316,7 +312,7 @@ export const crafts: Craft[] = [
     materials: ['樟木', '保护蜡'],
     tools: ['平刀', '圆刀', '细砂纸'],
     productHighlights: ['层次华丽', '题材丰富', '装饰性强'],
-    heroImage: createImageUrl('Intricate Chinese wood carving from Zhejiang, layered relief, traditional architecture motif, dramatic side lighting', 'portrait_4_3'),
+    heroImage: '/crafts/zhejiang-mudiao.png',
   },
   {
     id: 'sichuan-shuxiu',
@@ -331,7 +327,7 @@ export const crafts: Craft[] = [
     materials: ['绣布', '丝线'],
     tools: ['绣针', '绣绷', '描线笔'],
     productHighlights: ['色彩浓烈', '图案生动', '视觉辨识度高'],
-    heroImage: createImageUrl('Shu embroidery with vibrant floral patterns, colorful silk thread, rich artisan textile close-up, dramatic yet elegant', 'portrait_4_3'),
+    heroImage: '/crafts/sichuan-shuxiu.png',
   },
   {
     id: 'sichuan-zhubian',
@@ -346,7 +342,7 @@ export const crafts: Craft[] = [
     materials: ['竹篾', '棉线'],
     tools: ['剪刀', '喷壶', '压条夹'],
     productHighlights: ['步骤清晰', '成品实用', '教程友好'],
-    heroImage: createImageUrl('Sichuan bamboo weaving coaster and basket, flexible bamboo strips, warm handcrafted table scene, tutorial friendly product shot', 'portrait_4_3'),
+    heroImage: '/crafts/sichuan-zhubian.png',
     tutorialId: 'sichuan-zhubian-rumen',
   },
   {
@@ -362,7 +358,7 @@ export const crafts: Craft[] = [
     materials: ['麦芽糖', '白砂糖'],
     tools: ['小勺', '保温锅', '石板'],
     productHighlights: ['表演性强', '轮廓漂亮', '地方记忆鲜明'],
-    heroImage: createImageUrl('Chinese sugar painting in progress, amber sugar lines forming animal shape, festival street craft, cinematic close-up', 'portrait_4_3'),
+    heroImage: '/crafts/sichuan-tanghua.png',
   },
   {
     id: 'yunnan-zharan',
@@ -377,7 +373,7 @@ export const crafts: Craft[] = [
     materials: ['白棉布', '染液', '固定线'],
     tools: ['木夹', '手套', '水盆'],
     productHighlights: ['蓝白反差强', '过程有惊喜', '最适合教程展示'],
-    heroImage: createImageUrl('Yunnan tie dye fabric being folded and dyed, indigo white textile, natural craft studio, rich tactile detail', 'portrait_4_3'),
+    heroImage: '/crafts/yunnan-zharan.png',
     tutorialId: 'yunnan-zharan-rumen',
   },
   {
@@ -393,7 +389,7 @@ export const crafts: Craft[] = [
     materials: ['棉麻布', '彩色绣线'],
     tools: ['绣针', '描样纸', '绣绷'],
     productHighlights: ['纹样鲜明', '民族特色强', '色彩冲击力高'],
-    heroImage: createImageUrl('Yunnan ethnic embroidery on dark fabric, vibrant geometric patterns, textile close-up, rich handcrafted detail', 'portrait_4_3'),
+    heroImage: '/crafts/yunnan-cixiu.png',
   },
   {
     id: 'yunnan-yinshi',
@@ -408,7 +404,7 @@ export const crafts: Craft[] = [
     materials: ['银片', '银丝'],
     tools: ['小锤', '錾刻笔', '抛光布'],
     productHighlights: ['金属质感强', '礼仪属性鲜明', '展示面高级'],
-    heroImage: createImageUrl('Traditional Yunnan silver jewelry craftsmanship, engraved silver ornaments, dramatic premium product photography, cultural detail', 'portrait_4_3'),
+    heroImage: '/crafts/yunnan-yinshi.png',
   },
 ]
 
@@ -429,34 +425,39 @@ export const tutorials: Tutorial[] = [
         detail: '先把棉布简单清洗，去掉表面浆料，再稍微打湿，后续更容易吃色。',
         aiVisualPrompt: 'Top view of hands rinsing a white cotton handkerchief in a ceramic basin before tie dye, soft natural light, indigo craft studio',
         tip: '布料不要拧得太干，保持微湿更容易操作。',
+        image: '/tutorial-steps/yunnan-zharan-rumen/step-01.png',
       },
       {
         title: '折叠并确定纹样中心',
         detail: '把手帕对折再对折，用手捏出想要形成花心的位置，准备做放射状纹样。',
         aiVisualPrompt: 'Folded cotton cloth prepared for tie dye, marked center point, artisan hands arranging fabric, neat editorial tutorial style',
         tip: '想要图案更集中，就把中心点捏得更紧一些。',
+        image: '/tutorial-steps/yunnan-zharan-rumen/step-02.png',
       },
       {
         title: '用棉线扎紧关键位置',
         detail: '围绕中心点缠绕棉线，多绕几圈并打结，让被扎住的位置形成留白纹样。',
         aiVisualPrompt: 'Close-up of artisan tying cotton strings around folded fabric for tie dye resist pattern, crisp detail, tutorial macro photo',
         tip: '扎得越紧，留白会越明显；松了会让花纹边界变软。',
+        image: '/tutorial-steps/yunnan-zharan-rumen/step-03.png',
       },
       {
         title: '浸入染液并静置上色',
         detail: '把扎好的布料缓慢浸入染液中，让未被保护的区域均匀吸收蓝色。',
         aiVisualPrompt: 'Indigo dye bath with tied fabric being immersed, rich blue liquid, handcrafted textile process, cinematic still life',
         tip: '不要来回用力搅动，避免扎结松开。',
+        image: '/tutorial-steps/yunnan-zharan-rumen/step-04.png',
       },
       {
         title: '拆线展开并晾干',
         detail: '取出布料后简单冲洗，再剪开棉线展开，最后悬挂晾干，就能看到完整纹样。',
         aiVisualPrompt: 'Tie dye cloth being unfolded to reveal blue and white pattern, emotional reveal moment, handcrafted fabric photography',
         tip: '展开前先确认颜色基本稳定，避免手上沾色过多。',
+        image: '/tutorial-steps/yunnan-zharan-rumen/step-05.png',
       },
     ],
     pitfalls: ['染前不清洗会导致上色不均', '扎线太松会让留白边界不明显', '展开时过早用力拉扯会让布面起皱'],
-    resultImage: createImageUrl('Finished Yunnan indigo tie dye handkerchief with white floral pattern, hanging to dry, elegant craft showcase', 'landscape_4_3'),
+    resultImage: '/tutorial-results/yunnan-zharan-rumen.png',
   },
   {
     id: 'sichuan-zhubian-rumen',
@@ -474,34 +475,39 @@ export const tutorials: Tutorial[] = [
         detail: '先用喷壶把竹篾喷湿，让它更柔韧，降低弯折时开裂的概率。',
         aiVisualPrompt: 'Moist bamboo strips on a wooden table, hands spraying water before weaving, calm craft tutorial scene',
         tip: '只要表面略湿即可，不要泡到太软。',
+        image: '/tutorial-steps/sichuan-zhubian-rumen/step-01.png',
       },
       {
         title: '摆出基础井字骨架',
         detail: '先横放 6 根，再把另外 6 根竖向穿插，形成最基础的经纬结构。',
         aiVisualPrompt: 'Bamboo weaving base grid arranged on table, top-down view, clear geometric pattern, tutorial photography',
         tip: '中间位置尽量对齐，成品会更规整。',
+        image: '/tutorial-steps/sichuan-zhubian-rumen/step-02.png',
       },
       {
         title: '从中心向外压紧',
         detail: '每完成一圈交错，就用手把竹篾往中心轻推，让缝隙更均匀。',
         aiVisualPrompt: 'Hands tightening bamboo weave from the center outward, close-up artisan process, precise texture',
         tip: '不要一次推太多，慢慢调能保持圆整。',
+        image: '/tutorial-steps/sichuan-zhubian-rumen/step-03.png',
       },
       {
         title: '整理外圈并固定',
         detail: '当尺寸接近杯垫大小时，收整边缘，用棉线做临时固定。',
         aiVisualPrompt: 'Bamboo coaster edge being tied with thin cotton string, warm handcrafted tabletop, detailed step photo',
         tip: '外圈尽量保持同一方向，边缘会更干净。',
+        image: '/tutorial-steps/sichuan-zhubian-rumen/step-04.png',
       },
       {
         title: '修整多余竹篾',
         detail: '最后剪掉过长部分，再做一次整体压平，一个简洁的小杯垫就完成了。',
         aiVisualPrompt: 'Finished bamboo woven coaster on tea table, minimal natural lifestyle photo, Sichuan craft aesthetic',
         tip: '收尾时预留少量长度，避免剪得过短导致松散。',
+        image: '/tutorial-steps/sichuan-zhubian-rumen/step-05.png',
       },
     ],
     pitfalls: ['竹篾太干容易断裂', '骨架不对齐会导致整体歪斜', '收边剪太短会让结构散开'],
-    resultImage: createImageUrl('Finished Sichuan bamboo woven coaster beside ceramic tea cup, elegant natural product photography', 'landscape_4_3'),
+    resultImage: '/tutorial-results/sichuan-zhubian-rumen.png',
   },
   {
     id: 'jiangsu-suxiu-rumen',
@@ -519,34 +525,39 @@ export const tutorials: Tutorial[] = [
         detail: '先在绣布上画出小型花枝轮廓，只保留主枝、叶片和花心位置。',
         aiVisualPrompt: 'Simple floral branch outline drawn on embroidery fabric inside hoop, refined craft setup, soft daylight',
         tip: '图案越简洁，越适合第一次练习针脚整齐度。',
+        image: '/tutorial-steps/jiangsu-suxiu-rumen/step-01.png',
       },
       {
         title: '固定绣布并分线',
         detail: '把绣布固定到绣绷上，再把绣线分成较细股数，方便做更柔和的过渡。',
         aiVisualPrompt: 'Embroidery hoop with fabric being tightened, silk threads sorted by shades, elegant Jiangnan craft scene',
         tip: '线股不要太粗，否则针脚会显得笨重。',
+        image: '/tutorial-steps/jiangsu-suxiu-rumen/step-02.png',
       },
       {
         title: '从叶片开始练平针',
         detail: '先绣叶片，用同方向平针排出表面纹理，熟悉针脚长短节奏。',
         aiVisualPrompt: 'Close-up of green leaf embroidery stitches on silk fabric, ultra detailed thread texture, tutorial macro',
         tip: '每针方向尽量一致，视觉会更平整。',
+        image: '/tutorial-steps/jiangsu-suxiu-rumen/step-03.png',
       },
       {
         title: '给花瓣做浅深过渡',
         detail: '花瓣使用浅深两组线交替，让颜色从中心向外自然展开。',
         aiVisualPrompt: 'Pink flower embroidery with gradient silk threads, delicate Su embroidery process, luxurious close-up',
         tip: '过渡区域交替穿插，不要一刀切换颜色。',
+        image: '/tutorial-steps/jiangsu-suxiu-rumen/step-04.png',
       },
       {
         title: '装裱成书签',
         detail: '完成刺绣后裁出书签尺寸，背面做简易整理，再贴合到底卡上。',
         aiVisualPrompt: 'Finished embroidered floral bookmark mounted on card, elegant reading accessory, premium craft product shot',
         tip: '装裱前先把线头固定干净，成品会更利落。',
+        image: '/tutorial-steps/jiangsu-suxiu-rumen/step-05.png',
       },
     ],
     pitfalls: ['线股太粗会让针脚不够细密', '绣绷不紧容易导致布面起皱', '颜色过渡如果断层太明显会失去苏绣的柔和感'],
-    resultImage: createImageUrl('Finished Su embroidery floral bookmark on cream paper, elegant handcrafted stationery product shot', 'landscape_4_3'),
+    resultImage: '/tutorial-results/jiangsu-suxiu-rumen.png',
   },
 ]
 

@@ -57,14 +57,8 @@ export default function TutorialDetailPage() {
         <SectionHeading
           eyebrow="结构化步骤"
           title="一步一步做，不靠猜"
-          description="教程页重点展示统一结构的步骤拆解，同时把 AI 配图思路并排放出，方便比赛讲解“AI 到底做了什么”。"
+          description="教程页重点展示统一结构的步骤拆解，并配合真实步骤图帮助新手更快看懂每一步。"
         />
-        <div className="mb-6 rounded-[1.5rem] border border-emerald-900/10 bg-emerald-950 px-6 py-4 text-[#f5efdf] shadow-sm">
-          <p className="text-xs uppercase tracking-[0.3em] text-emerald-200">AI 配图思路</p>
-          <p className="mt-2 text-sm leading-7 text-emerald-50">
-            每个步骤右侧都会展示一段 AI 图示提示，用来说明这一步最适合被画成什么样的辅助示意图。
-          </p>
-        </div>
         <TutorialTimeline tutorial={tutorial} />
       </section>
 
@@ -87,12 +81,12 @@ export default function TutorialDetailPage() {
           <SectionHeading
             eyebrow="AI 价值说明"
             title="为什么这页最能说明 AI 的存在"
-            description="AI 把零散资料整理成统一格式，并补出每一步的视觉提示，降低理解门槛。"
+            description="AI 把零散资料整理成统一格式，并补出每一步的步骤配图，降低理解门槛。"
           />
           <div className="space-y-4 text-sm leading-7 text-stone-200">
             <p>统一整理工艺简介、材料、工具和步骤，避免教程信息东一块西一块。</p>
             <p>把专业描述改写成新手也能照着做的短步骤，提升可读性。</p>
-            <p>用 AI 配图思路帮助解释“这一步应该看到什么变化”。</p>
+            <p>用 AI 生成的步骤配图帮助解释“这一步应该看到什么变化”。</p>
           </div>
         </div>
       </section>

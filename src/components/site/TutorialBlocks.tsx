@@ -44,9 +44,12 @@ export function TutorialTimeline({ tutorial }: { tutorial: Tutorial }) {
               <p>{step.tip}</p>
             </div>
           </div>
-          <div className="rounded-[1.5rem] border border-emerald-900/10 bg-emerald-950 p-5 text-[#f5efdf]">
-            <p className="text-xs uppercase tracking-[0.3em] text-emerald-200">AI 图示提示</p>
-            <p className="mt-4 text-sm leading-7 text-emerald-50">{step.aiVisualPrompt}</p>
+          <div className="overflow-hidden rounded-[1.5rem] border border-emerald-900/10 bg-stone-100 shadow-inner">
+            <img
+              src={step.image}
+              alt={`步骤 ${index + 1} 配图`}
+              className="h-full min-h-64 w-full object-cover"
+            />
           </div>
         </article>
       ))}

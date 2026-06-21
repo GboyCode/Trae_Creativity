@@ -10,7 +10,8 @@
     "preview": "vite preview",
     "check": "tsc -b --noEmit",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "images:generate": "node ./scripts/generate-site-images.mjs"
   },
   "dependencies": {
     "clsx": "^2.1.1",
